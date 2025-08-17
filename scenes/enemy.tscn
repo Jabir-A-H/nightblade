@@ -1,0 +1,45 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" uid="uid://cf6mkkgoqxhpb" path="res://scripts/enemy.gd" id="1_script"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1"]
+radius = 20.0
+height = 60.0
+
+[node name="Enemy" type="CharacterBody2D"]
+script = ExtResource("1_script")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_1")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+
+[node name="HurtboxCollision" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("CapsuleShape2D_1")
+
+[node name="Hitbox" type="Area2D" parent="."]
+
+[node name="HitboxCollision" type="CollisionShape2D" parent="Hitbox"]
+shape = SubResource("CapsuleShape2D_1")
+disabled = true
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+
+
+
+# TODO: Configure AnimationTree in Godot editor for Enemy.tscn:
+# 1. Set anim_tree.anim_player to the AnimatedSprite2D node.
+# 2. Create a new AnimationNodeStateMachine for the Tree Root.
+# 3. Add 'idle', 'walk', 'punch', 'block' animation nodes.
+# 4. Connect transitions between states.
+# 5. Set up the 'parameters/playback' property for the AnimationTree in the script.
+
+
+
+
+[node name="SFXPlayer" type="AudioStreamPlayer2D" parent="."]
+# TODO: Add sound effects for punch, kick, hit, etc.
+
+

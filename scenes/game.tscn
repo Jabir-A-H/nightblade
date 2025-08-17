@@ -1,0 +1,80 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" uid="uid://dpgajp2l0efl1" path="res://scripts/game.gd" id="1_script"]
+
+[node name="Root" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="Stage" type="Sprite2D" parent="."]
+
+[node name="Player" type="CharacterBody2D" parent="."]
+
+[node name="Enemy" type="CharacterBody2D" parent="."]
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="PlayerHealthBar" type="TextureProgressBar" parent="UI"]
+anchors_preset = 0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 220.0
+offset_bottom = 40.0
+
+[node name="EnemyHealthBar" type="TextureProgressBar" parent="UI"]
+anchors_preset = 0
+offset_left = 780.0
+offset_top = 20.0
+offset_right = 980.0
+offset_bottom = 40.0
+
+[node name="PlayerEnergyBar" type="TextureProgressBar" parent="UI"]
+anchors_preset = 0
+offset_left = 20.0
+offset_top = 50.0
+offset_right = 220.0
+offset_bottom = 70.0
+
+[node name="RoundTimerLabel" type="Label" parent="UI"]
+anchors_preset = 7
+anchor_left = 0.5
+ancho_top = 0.0
+anchor_right = 0.5
+anchor_bottom = 0.0
+offset_left = -20.0
+offset_top = 20.0
+offset_right = 20.0
+offset_bottom = 43.0
+grow_horizontal = 2
+text = "99"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TransitionOverlay" type="ColorRect" parent="UI"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0) # Start fully transparent
+
+[node name="RoundTimer" type="Timer" parent="."]
+wait_time = 99.0
+one_shot = true
+
+[node name="Camera2D" type="Camera2D" parent="."]
+current = true
+smoothing_enabled = true
+smoothing_speed = 5.0
+
+[node name="PlayerLightOccluder2D" type="LightOccluder2D" parent="Player"]
+light_occluder = SubResource("OccluderPolygon2D_1") # Placeholder, needs to be created in editor
+
+[node name="EnemyLightOccluder2D" type="LightOccluder2D" parent="Enemy"]
+light_occluder = SubResource("OccluderPolygon2D_1") # Placeholder, needs to be created in editor
+
+[node name="BackgroundMusicPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("res://assets/audio/music/background_music.ogg") # Placeholder, replace with actual audio file
+autoplay = true
+
+
+
