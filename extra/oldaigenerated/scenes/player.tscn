@@ -1,0 +1,46 @@
+[gd_scene load_steps=7 format=3 uid="uid://cg2ntccthig8u"]
+
+[ext_resource type="Script" uid="uid://cj17hau0inr5d" path="res://extra/oldaigenerated/scripts/player.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://coldnjfik0ixa" path="res://player/sprites/rock_round.png" id="2_g2els"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qhqgy"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_g2els")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_dqkch"]
+radius = 26.019224
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_qlg0r"]
+radius = 26.076809
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_tuyoq"]
+radius = 26.019224
+
+[node name="Player" type="CharacterBody2D"]
+script = ExtResource("1_script")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_qhqgy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_dqkch")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+
+[node name="HurtboxCollision" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("CircleShape2D_qlg0r")
+
+[node name="Hitbox" type="Area2D" parent="."]
+
+[node name="HitboxCollision" type="CollisionShape2D" parent="Hitbox"]
+shape = SubResource("CircleShape2D_tuyoq")
+disabled = true
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
